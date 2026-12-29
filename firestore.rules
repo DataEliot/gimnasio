@@ -1,12 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    // Solo entran las cuentas de esta lista. Los correos se ponen en la consola de Firebase, no aquí.
-    function permitido() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email in ['TU_CORREO@gmail.com'];
-    }
+    // Entra cualquier cuenta de Google con el correo verificado, pero cada una solo llega
+    // a lo suyo y a lo que comparten los amigos que la han aceptado.
+    function permitido() { return request.auth != null && request.auth.token.email_verified == true; }
     function yo(uid) { return permitido() && request.auth.uid == uid; }
     function par(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
     function amigo(uid) {
@@ -18,17 +15,20 @@ service cloud.firestore {
     // Tu libreta completa: solo tú
     match /users/{uid}/d/{id} {
       allow read: if yo(uid);
-      allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 'x', 't']);
+      allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 'x', 't'])
+        && nuevo().get('j', '').size() < 300000;
     }
 
     // Lo que compartes: tú lo escribes y tus amigos aceptados lo leen
     match /social/{uid} {
       allow get: if yo(uid) || (permitido() && amigo(uid));
-      allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 't']);
+      allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 't'])
+        && nuevo().j.size() < 300000;
       allow delete: if yo(uid);
       match /w/{id} {
         allow read: if yo(uid) || (permitido() && amigo(uid));
-        allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 's', 't']);
+        allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 's', 't'])
+          && nuevo().j.size() < 300000;
         allow delete: if yo(uid);
       }
     }
