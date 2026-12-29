@@ -1,6 +1,6 @@
 # Libreta de gimnasio
 
-App web para apuntar entrenos: series con peso, repeticiones y RPE, y máquinas sin límite, cada una con sus propios pesos. Se instala en la pantalla de inicio y funciona sin conexión. Los datos se guardan en el móvil y, si entras con Google, también en tu cuenta (Firebase); las reglas de `firestore.rules` hacen que cada persona solo acceda a lo suyo.
+App web para apuntar entrenos: series con peso, repeticiones y RPE, y máquinas sin límite, cada una con sus propios pesos. Se instala en la pantalla de inicio y funciona sin conexión. Los datos se guardan en el móvil y, si entras con Google, también en tu cuenta (Firebase); las reglas de `firestore.rules` hacen que cada persona solo acceda a lo suyo y a lo que comparten sus amigos aceptados.
 
 ## Créditos
 

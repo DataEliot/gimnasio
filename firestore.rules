@@ -1,18 +1,62 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    // Solo entran las cuentas de esta lista (los correos se ponen en la consola de Firebase, no aquí)
+    // Solo entran las cuentas de esta lista. Los correos se ponen en la consola de Firebase, no aquí.
     function permitido() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in ['TU_CORREO@gmail.com'];
     }
-    // y cada una lee y escribe únicamente lo suyo, con el formato de la app
+    function yo(uid) { return permitido() && request.auth.uid == uid; }
+    function par(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function amigo(uid) {
+      return get(/databases/$(db)/documents/amigos/$(par(request.auth.uid, uid))).data.ok == true;
+    }
+    function nuevo() { return request.resource.data; }
+    function ahora() { return nuevo().t == request.time; }
+
+    // Tu libreta completa: solo tú
     match /users/{uid}/d/{id} {
-      allow read: if permitido() && request.auth.uid == uid;
-      allow create, update: if permitido() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['j', 'x', 't'])
-        && request.resource.data.t == request.time;
+      allow read: if yo(uid);
+      allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 'x', 't']);
+    }
+
+    // Lo que compartes: tú lo escribes y tus amigos aceptados lo leen
+    match /social/{uid} {
+      allow get: if yo(uid) || (permitido() && amigo(uid));
+      allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 't']);
+      allow delete: if yo(uid);
+      match /w/{id} {
+        allow read: if yo(uid) || (permitido() && amigo(uid));
+        allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['j', 's', 't']);
+        allow delete: if yo(uid);
+      }
+    }
+
+    // Usuarios: se buscan por nombre exacto, no se puede sacar la lista
+    match /nombres/{n} {
+      allow get: if permitido();
+      allow create: if permitido() && ahora() && nuevo().keys().hasOnly(['uid', 't'])
+        && nuevo().uid == request.auth.uid && n.matches('^[a-z0-9._]{3,20}$');
+      allow delete: if permitido() && resource.data.uid == request.auth.uid;
+    }
+    match /perfiles/{uid} {
+      allow get: if permitido();
+      allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['u', 'n', 'f', 'c', 't'])
+        && nuevo().n.size() <= 30 && nuevo().f.size() < 60000
+        && getAfter(/databases/$(db)/documents/nombres/$(nuevo().u)).data.uid == uid;
+    }
+
+    // Amistades: uno la pide y solo el otro puede aceptarla
+    match /amigos/{id} {
+      allow read: if permitido() && request.auth.uid in resource.data.p;
+      allow create: if permitido() && ahora() && nuevo().keys().hasOnly(['p', 'ok', 't'])
+        && nuevo().p.size() == 2 && nuevo().p[0] == request.auth.uid && nuevo().p[1] != request.auth.uid
+        && nuevo().ok == false && id == par(nuevo().p[0], nuevo().p[1])
+        && exists(/databases/$(db)/documents/perfiles/$(nuevo().p[1]));
+      allow update: if permitido() && ahora() && nuevo().keys().hasOnly(['p', 'ok', 't'])
+        && resource.data.p[1] == request.auth.uid && nuevo().p == resource.data.p && nuevo().ok == true;
+      allow delete: if permitido() && request.auth.uid in resource.data.p;
     }
     // Todo lo demás queda cerrado
   }
