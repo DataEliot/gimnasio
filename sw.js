@@ -1,5 +1,5 @@
 // Abre sin conexión. La página se pide a la red primero para recibir mejoras; lo demás sale de la copia guardada.
-const V='libreta-4',BASE=['./','ejercicios.js','nube-config.js','miniaturas.webp','tecnica.json','manifest.webmanifest','icono-v2-180.png'];
+const V='libreta-5',BASE=['./','ejercicios.js','nube-config.js','miniaturas.webp','tecnica.json','manifest.webmanifest','icono-v2-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('libreta-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 const net=async(r,k)=>{const x=await fetch(r);if(x.ok){const c=await caches.open(V);c.put(k||r,x.clone())}return x};
