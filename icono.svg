@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="f" cx=".34" cy=".2" r="1"><stop offset="0" stop-color="#4b4e52"/><stop offset=".45" stop-color="#1b1c1e"/><stop offset="1" stop-color="#050506"/></radialGradient>
+<linearGradient id="cr" x2="0" y2="1"><stop offset="0" stop-color="#8d9298"/><stop offset=".12" stop-color="#fff"/><stop offset=".3" stop-color="#c9cdd1"/><stop offset=".5" stop-color="#6b7076"/><stop offset=".56" stop-color="#3b3e42"/><stop offset=".78" stop-color="#a9aeb3"/><stop offset=".9" stop-color="#e9ebed"/><stop offset="1" stop-color="#5c6066"/></linearGradient>
+<linearGradient id="go" x2="0" y2="1"><stop offset="0" stop-color="#55585c"/><stop offset=".1" stop-color="#b4b8bd"/><stop offset=".22" stop-color="#6a6e73"/><stop offset=".55" stop-color="#34363a"/><stop offset=".86" stop-color="#1d1e20"/><stop offset=".95" stop-color="#6b6f75"/><stop offset="1" stop-color="#2a2c2f"/></linearGradient>
+<linearGradient id="bl" x2="0" y2="1"><stop offset="0" stop-color="#c9ccd0"/><stop offset=".12" stop-color="#fff"/><stop offset=".45" stop-color="#e4e6e8"/><stop offset=".72" stop-color="#9da1a6"/><stop offset=".92" stop-color="#d5d7da"/><stop offset="1" stop-color="#7d8186"/></linearGradient>
+<pattern id="mo" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H9M0 0V9" stroke="#000" stroke-opacity=".5" stroke-width="2.6"/><path d="M0 2.4H9M2.400 0V9" stroke="#fff" stroke-opacity=".35" stroke-width="1"/></pattern>
+<filter id="so" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="20" stdDeviation="15" flood-color="#000" flood-opacity=".75"/></filter>
+</defs>
+<rect width="512" height="512" fill="url(#f)"/>
+<g filter="url(#so)"><g transform="rotate(-38 256 256)">
+<rect x="34" y="236" width="444" height="40" rx="9" fill="url(#cr)"/>
+<rect x="190" y="233" width="132" height="46" rx="6" fill="url(#cr)"/><rect x="196" y="233" width="120" height="46" fill="url(#mo)"/>
+<g id="l">
+<rect x="58" y="204" width="20" height="104" rx="7" fill="url(#cr)"/>
+<rect x="76" y="164" width="34" height="184" rx="11" fill="url(#go)"/>
+<rect x="110" y="126" width="38" height="260" rx="12" fill="url(#bl)"/><rect x="121" y="130" width="3.500" height="252" fill="#000" opacity=".22"/><rect x="134" y="130" width="3.500" height="252" fill="#000" opacity=".22"/>
+<rect x="148" y="142" width="26" height="228" rx="9" fill="url(#go)"/>
+<rect x="174" y="218" width="16" height="76" rx="5" fill="url(#cr)"/>
+</g>
+<use href="#l" transform="matrix(-1 0 0 1 512 0)"/>
+</g></g></svg>
