@@ -1,9 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    // Entra cualquier cuenta de Google con el correo verificado, pero cada una solo llega
-    // a lo suyo y a lo que comparten los amigos que la han aceptado.
-    function permitido() { return request.auth != null && request.auth.token.email_verified == true; }
+    // Entra cualquiera con perfil (Google, correo o solo usuario), pero cada uno solo llega
+    // a lo suyo y a lo que comparten los amigos que lo han aceptado.
+    function permitido() { return request.auth != null; }
     function yo(uid) { return permitido() && request.auth.uid == uid; }
     function par(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
     function amigo(uid) {
@@ -42,6 +42,7 @@ service cloud.firestore {
     }
     match /perfiles/{uid} {
       allow get: if permitido();
+      allow delete: if yo(uid);
       allow create, update: if yo(uid) && ahora() && nuevo().keys().hasOnly(['u', 'n', 'f', 'c', 't'])
         && nuevo().n.size() <= 30 && nuevo().f.size() < 60000
         && getAfter(/databases/$(db)/documents/nombres/$(nuevo().u)).data.uid == uid;
