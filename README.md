@@ -8,4 +8,4 @@ Datos y animaciones de los ejercicios: [open-exercises-3d](https://github.com/yu
 
 ## Autor
 
-Eliot Torres ([@Elitoq](https://github.com/Elitoq))
+Eliot Torres ([@EliotFQ](https://github.com/EliotFQ))
