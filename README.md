@@ -5,3 +5,7 @@ App web para apuntar entrenos: series con peso, repeticiones y RPE, y máquinas 
 ## Créditos
 
 Datos y animaciones de los ejercicios: [open-exercises-3d](https://github.com/yupipi93/open-exercises-3d), a partir de wger y Everkinetic, con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: nombres revisados, animaciones comprimidas y miniaturas agrupadas. `ejercicios.js`, `tecnica.json`, `miniaturas.webp` y `anim/` se comparten con esa misma licencia.
+
+## Autor
+
+Eliot Torres ([@Elitoq](https://github.com/Elitoq))
